@@ -1,64 +1,74 @@
+<p>
+  <a href="https://timetrack.dk">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/tt-maerke-moerk.svg">
+      <img src="assets/tt-maerke.svg" alt="TimeTrack" width="64" height="64">
+    </picture>
+  </a>
+</p>
+
 # TimeTrack agent-skill
 
-Et [agent-skill](https://agentskills.io) der lader AI-agenter styre [TimeTrack](https://timetrack.dk) — dansk tidsregistrerings-SaaS — via dens offentlige API. Log tid, læs rapporter, håndtér fakturaer og klippekort, og slå klienter/projekter op, direkte fra din agent.
+Et [agent-skill](https://agentskills.io), der lader en AI-agent bruge [TimeTrack](https://timetrack.dk) via det offentlige API. TimeTrack er dansk tidsregistrering med klippekort og fakturagrundlag. Med skillet kan din agent registrere tid, læse rapporter, håndtere fakturaer og klippekort og slå kunder og projekter op.
 
-Virker med **Claude Code**, **Codex** og andre agenter der understøtter skills.
+Det virker med Claude Code, Codex og andre agenter, der understøtter skills.
 
 ## Hvad det kan
 
-- 🕒 Logge tidsregistreringer (minut-præcist, enkeltvis eller batch)
-- 📊 Læse rapporter (ugeoverblik, ufakturerede timer, tid/omsætning pr. klient)
-- 🧾 Håndtere fakturaer og klippekort
-- 🔎 Slå klienter, projekter og opgaver op
-- ⏱️ Starte/stoppe timer
+- Registrere tid, minutpræcist, enkeltvis eller flere ad gangen
+- Læse rapporter: ugeoverblik, ufakturerede timer og tid eller omsætning pr. kunde
+- Håndtere fakturaer og klippekort
+- Slå kunder, projekter og opgaver op
+- Starte og stoppe timeren
 
-Alt med indbyggede guardrails: foreslå før skrivning, aldrig slette utilsigtet, kun den klient du udpeger, og din API-nøgle logges aldrig.
+Skillet har faste regler: det foreslår, før det skriver, det sletter aldrig noget, du ikke har bedt om, det rører kun den kunde, du peger på, og det skriver aldrig din API-nøgle ud.
 
 ## Installation
 
 Du skal bruge en TimeTrack-konto og en API-nøgle.
 
 **1. Opret en API-nøgle**
-Log ind på timetrack.dk → **Indstillinger → API-nøgler** → opret. Nøglen starter med `tk_live_`.
+Log ind på timetrack.dk, gå til **Indstillinger > API-nøgler**, og opret en nøgle. Den starter med `tk_live_`.
 
 **2. Gør nøglen tilgængelig**
-Sæt env-variablen `TIMETRACK_API_KEY=tk_live_...`, eller gem linjen i `~/.timetrack-secret`. Commit den aldrig.
+Sæt miljøvariablen `TIMETRACK_API_KEY=tk_live_...`, eller gem linjen i `~/.timetrack-secret`. Commit den aldrig.
 
 **3. Installér skillet**
 
-| Runtime | Sådan |
+| Agent | Sådan |
 |---------|-------|
-| **Claude Code** | Klon ind i `~/.claude/skills/timetrack/` (eller installér som plugin). Aktiveres automatisk på relevante opgaver. |
+| **Claude Code** | Klon ind i `~/.claude/skills/timetrack/` (eller installér som plugin). Skillet bliver brugt af sig selv, når opgaven passer. |
 | **Codex** | Klon ind i `~/.codex/skills/timetrack/` eller den fælles `~/.agents/skills/timetrack/`. |
-| **Andre agenter** | Peg din agent på `SKILL.md`. Kernen er rene HTTP-kald (`curl`), så enhver agent der kan køre shell/HTTP kan bruge det. |
+| **Andre agenter** | Peg agenten på `SKILL.md`. Kernen er almindelige HTTP-kald (`curl`), så enhver agent, der kan køre shell eller HTTP, kan bruge det. |
 
 ```bash
 git clone https://github.com/mahope/timetrack-skill ~/.claude/skills/timetrack
 ```
 
-## Hurtig start
+## Kom i gang
 
-Når nøglen er sat, så sig til din agent:
+Når nøglen er sat, kan du skrive til din agent:
 
-> "Registrér 35 minutter i dag på [klient] for [opgave] i TimeTrack."
+> "Registrér 35 minutter i dag på [kunde] for [opgave] i TimeTrack."
 
 eller
 
-> "Hvad har jeg registreret på [klient] denne uge?"
+> "Hvad har jeg registreret på [kunde] i denne uge?"
 
-Agenten foreslår, du bekræfter, og den opretter — se `SKILL.md` for den fulde arbejdsgang og konfiguration.
+Agenten foreslår, du godkender, og så opretter den posten. Hele arbejdsgangen og indstillingerne står i `SKILL.md`.
 
-## Konfiguration
+## Indstillinger
 
-Øverst i `SKILL.md` er der en config-blok du kan tilpasse: bekræft-før-oprettelse, minutter vs. decimaltimer, konservative estimater, auto-opdagelse af opgaver, og maks antal entries pr. kørsel.
+Øverst i `SKILL.md` står en blok, du kan tilpasse: om agenten skal spørge før oprettelse, minutter eller decimaltimer, forsigtige estimater, automatisk forslag til opgaver og det højeste antal poster pr. kørsel.
 
-## Brug uden helper
+## Uden hjælpescriptet
 
-Helperen `timetrack.py` (kun Python-stdlib) er valgfri. Alt kan også gøres med ren `curl` — se `SKILL.md`.
+Hjælpescriptet `timetrack.py` (kun Pythons standardbibliotek) er valgfrit. Alt kan også klares med `curl`, se `SKILL.md`.
 
 ## API-dokumentation
 
-Kanonisk API-reference: **https://timetrack.dk/api/v1/docs** · OpenAPI: `https://timetrack.dk/api/v1/openapi.json`
+API-referencen: **https://timetrack.dk/api/v1/docs**
+OpenAPI: `https://timetrack.dk/api/v1/openapi.json`
 
 ## Support
 
@@ -66,4 +76,4 @@ Fejl eller forslag: [opret et issue](https://github.com/mahope/timetrack-skill/i
 
 ## Licens
 
-[MIT](LICENSE) © Mahope / Mads Holst Jensen
+[MIT](LICENSE). TimeTrack er lavet af Mahoje v/ Mads Holst Jensen.

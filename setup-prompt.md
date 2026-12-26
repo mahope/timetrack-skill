@@ -21,6 +21,6 @@ kort overblik over hvad skillet kan. Spørg mig før du opretter noget.
 ---
 
 Derefter kan kunden bare skrive ting som:
-- "Registrér 40 minutter i dag på [klient] for [opgave]."
+- "Registrér 40 minutter i dag på [kunde] for [opgave]."
 - "Hvad har jeg af ufakturerede timer denne måned?"
 - "Start en timer på [projekt]."

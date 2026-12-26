@@ -12,6 +12,8 @@ Alle væsentlige ændringer til dette skill dokumenteres her. Følger [Keep a Ch
 - Afsnit med **verificerede faldgruber**: `PATCH` mister klienten uden `clientId`, svar udfolder ikke `client`, `billableRate` skal være streng, `limit` kappes tavst ved 100, og danske tegn på Windows.
 
 ### Ændret
+- README og SKILL.md følger TimeTracks nye brand-guideline: nyt logo i README, "kunde" i stedet for "klient" i teksten (API-feltnavnene er uændrede), ingen emoji-punkter og ingen tankestreger. Maker-linjen er "Mahoje v/ Mads Holst Jensen".
+- `description` i SKILL.md-frontmatter står nu i anførselstegn, så den er gyldig YAML, og udløses også af "kunde" og "klippekort".
 - Arbejdsgangen for logning nævner nu klokkeslæt, klientens sats og `limit`-loftet.
 - Tre nye red flags: `PATCH` uden `clientId`, timer udledt af commit-antal eller loop-sessioner, og oversete sider i pagineringen.
 
